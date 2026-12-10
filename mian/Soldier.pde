@@ -1,4 +1,5 @@
 class Soldier{
+  float HPbar = 30;
   float x = 20;
   float y = 320;
   PVector position;
@@ -14,6 +15,7 @@ class Soldier{
     //}
   }
   void display(){
+    //SOLDIER SHAPE AND COLOR
     fill(255);
     ellipseMode(CENTER);
     ellipse(position.x,position.y-10,20,20);
@@ -30,8 +32,11 @@ class Soldier{
     vertex(position.x+15, position.y+20);
     vertex(position.x-15, position.y+20);
     endShape(CLOSE);
+    //HEATH BAR
+    fill(0,191,99);
+    rect(position.x-15, position.y-30, HPbar,5);
   }
-  
+  //SOLDIER MOVEMENT
   void movement(){
     position.add(velocity);
   }
