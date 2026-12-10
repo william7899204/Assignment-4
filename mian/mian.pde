@@ -1,6 +1,7 @@
 Soldier S;
 Buttom B;
-float score = 50;
+float score = 100;
+boolean GameEnd = false;
 void setup(){
   B = new Buttom();
   S = new Soldier(true);
@@ -46,10 +47,11 @@ void draw(){
 }
 
 void mousePressed(){
-  if(mouseX>=20 || mouseX<=60 || mouseY>=350 || mouseY<= 390){
+  if(mouseX>=20 && mouseX<=60 && mouseY>=350 && mouseY<= 390 && score >= 50){
   //SOLDIER DISPLAY
   S.display();
   //SOLDIER MOVEMENT
   S.movement();
+  score = score - 50;
   }
 }
