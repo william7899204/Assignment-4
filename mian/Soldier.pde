@@ -1,17 +1,17 @@
 class Soldier{
-  float x = 100;
+  float x = 20;
   float y = 320;
   PVector position;
   PVector velocity;
   boolean isEnemy = false;
-  Soldier(boolean U){
+  Soldier(){
     position = new PVector(x,y);
     velocity = new PVector(1, 0);
-    if (U == true){
-      isEnemy = true;
-    }else{
-      isEnemy = false;
-    }
+    //if (U == true){
+    //  isEnemy = true;
+    //}else{
+    //  isEnemy = false;
+    //}
   }
   void display(){
     fill(255);

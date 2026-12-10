@@ -1,10 +1,9 @@
-Soldier S;
+ArrayList<Soldier> soldiers = new ArrayList<Soldier>();
 Buttom B;
 float score = 100;
 boolean GameEnd = false;
 void setup(){
   B = new Buttom();
-  S = new Soldier(true);
   size(400,400);
 }
 
@@ -16,6 +15,10 @@ void draw(){
   rect(0,340,400,60);
   //BUTTOM DISPLAY
   B.display();
+  for (Soldier s : soldiers) {
+    s.display();
+    s.movement();
+  }
   //YELLOW CASTLE
   fill(200,209,217);
   rect(0,230,50,110);
@@ -48,10 +51,8 @@ void draw(){
 
 void mousePressed(){
   if(mouseX>=20 && mouseX<=60 && mouseY>=350 && mouseY<= 390 && score >= 50){
-  //SOLDIER DISPLAY
-  S.display();
-  //SOLDIER MOVEMENT
-  S.movement();
+  Soldier s = new Soldier();
+  soldiers.add(s);
   score = score - 50;
   }
 }
