@@ -1,13 +1,20 @@
+Soldier S;
+Buttom B;
+float score = 50;
 void setup(){
+  B = new Buttom();
+  S = new Soldier(true);
   size(400,400);
-  background(135, 206, 235);
 }
 
 void draw(){
+  background(135, 206, 235);
   //GROUND
   fill(0,191,99);
   strokeWeight(2.5);
   rect(0,340,400,60);
+  //BUTTOM DISPLAY
+  B.display();
   //YELLOW CASTLE
   fill(200,209,217);
   rect(0,230,50,110);
@@ -33,18 +40,16 @@ void draw(){
   rect(363,263,5,20);
   rect(376,276,5,20);
   rect(389,289,5,20);
-  //CLOUD
-  //drawCloud(70,30.25);
-  //drawCloud(315.5,115.5);
+  //TOTAL SCORE
+  fill(0);
+  text(score, 10,30);
 }
 
-//void drawCloud(float x, float y) {
-//   noStroke();
-//  fill(255);
-//  ellipse(x-41.5,y+13.0,25,25); 
-//  ellipse(x-28.0,y-4.5,24,24); 
-//  ellipse(x,y-3.5,44,44); 
-//  ellipse(x+26.0,y,28,28);
-//  ellipse(x+41.5,y+13.0,25,25); 
-//  rect(x-41.5,y+0.5,83,25);
-//}
+void mousePressed(){
+  if(mouseX>=20 || mouseX<=60 || mouseY>=350 || mouseY<= 390){
+  //SOLDIER DISPLAY
+  S.display();
+  //SOLDIER MOVEMENT
+  S.movement();
+  }
+}
