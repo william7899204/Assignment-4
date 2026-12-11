@@ -103,7 +103,7 @@ void draw(){
     enemy.position.x = 380; 
     enemysoldiers.add(enemy);
   }
-  //
+  //COLLISION BETWEEN SOLDIER
   for(int i = friendlysoldier.size()-1; i>=0; i--){
     Soldier f = friendlysoldier.get(i);
     for (int j = enemysoldiers.size() - 1; j >= 0; j--) {
@@ -115,6 +115,7 @@ void draw(){
        f.HPbar = f.HPbar -10;
        e.HPbar = e.HPbar -11;
       }
+      //
       if (e.HPbar <= 0) {
         enemysoldiers.remove(j);
         score = score + 60;

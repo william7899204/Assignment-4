@@ -46,8 +46,8 @@ class Soldier{
     fill(0,191,99);
     rect(position.x-15, position.y-30, HPbar,5);
   }
-  
+  //SOLDIER MOVEMENT
   void enemymovement() {
-    position.sub(velocity); // Moves left (-1) without flipping velocity every frame
+    position.sub(velocity); 
   }
 }

@@ -2,6 +2,7 @@ class Buttom{
   float x=20;
   float y=350;
   void display(){
+    //BUTTON SHAPE
     fill(255);
     rect(x,y,40,40);
     fill(0);
