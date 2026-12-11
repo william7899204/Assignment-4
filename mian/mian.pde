@@ -1,10 +1,20 @@
-ArrayList<Soldier> soldiers = new ArrayList<Soldier>();
+//DECLEAR THE BUTTON CLASS
 Buttom B;
+//DECLEAR THE MENU CLASS
 Menu M;
+//DECLEAR THE SOLDIER CLASS
+Soldier s;
+//CREAT THE ARRYLIST FOR BOTH SPAWN THE FRIENDLY SOLDIER AND THE ENEMY SOLDIER
+ArrayList<Soldier> friendlysoldier = new ArrayList<Soldier>();
+ArrayList<Soldier> enemysoldiers = new ArrayList<Soldier>();
+//SET UP THE PLAYER SCORE
 float score = 100;
+//SETTING VARABLE FOR THE GAME START AND END STATE
 boolean GameEnd = true;
 void setup(){
+  //MAKING OBJECT FOR BUTTON
   B = new Buttom();
+  //MAKING OBJECT FOR MENU
   M = new Menu();
   size(400,400);
 }
@@ -17,9 +27,17 @@ void draw(){
   rect(0,340,400,60);
   //BUTTOM DISPLAY
   B.display();
-  for (Soldier s : soldiers) {
-    s.display();
-    s.movement();
+  //SPAWN FRIENDLY SOLDIERS
+  for (int i = friendlysoldier.size() - 1; i >= 0; i--) {
+    Soldier currentSoldier  = friendlysoldier.get(i);
+    currentSoldier.display();
+    currentSoldier.movement();
+  }
+  //SPAWN ENEMY SOLDIER
+  for (int i = enemysoldiers.size() - 1; i >= 0; i--) {
+    Soldier currentenemy= enemysoldiers.get(i);
+    currentenemy.enemydisplay();
+    currentenemy.enemymovement();
   }
   //YELLOW CASTLE
   fill(255);
@@ -27,7 +45,7 @@ void draw(){
   ellipse(40,185-10,20,20);
   ellipse(40+20,185,5,5);
   rect(40+20,185-20,5,40);
-  fill(107,31,173);
+  fill(255,222,89);
   beginShape();
   vertex(40-7, 185);   
   vertex(40+7, 185);     
@@ -65,13 +83,19 @@ void draw(){
     M.display();
     score = 100;
   }
+  
+  if (GameEnd == false && random(1,100)>=99) {
+    Soldier enemy = new Soldier();
+    enemy.position.x = 380; // Start at the purple castle on the right
+    enemysoldiers.add(enemy);
+  }
 }
 //CHECK IF THE BUTTON IS PRESSED 
 void mousePressed(){
   GameEnd = false;
   if(mouseX>=20 && mouseX<=60 && mouseY>=350 && mouseY<= 390 && score >= 50){
-  Soldier s = new Soldier();
-  soldiers.add(s);
-  score = score - 50;
+    //CREAT NEW SOLDIER EVERY TIME THE BUTTON IS CLICKED
+    friendlysoldier.add(new Soldier()); 
+    score = score - 50;
   }
 }
