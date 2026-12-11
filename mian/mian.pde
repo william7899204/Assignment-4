@@ -1,5 +1,4 @@
 
-int timer;
 //DECLEAR THE BUTTON CLASS
 Buttom B;
 //DECLEAR THE MENU CLASS
@@ -97,9 +96,6 @@ void draw(){
       friendlysoldier.remove(i);
     }
   }
-  //if(friendly.position.x+20 >= enemy.position.x-20){
-    
-  //}
   
   if(GameEnd == false && random(1,100)>=99.5) {
     Soldier enemy = new Soldier();
@@ -107,6 +103,25 @@ void draw(){
     enemysoldiers.add(enemy);
   }
   
+  for(int i = friendlysoldier.size()-1; i>=0; i--){
+    Soldier f = friendlysoldier.get(i);
+    for (int j = enemysoldiers.size() - 1; j >= 0; j--) {
+      Soldier e = enemysoldiers.get(j);
+    if (abs(f.position.x - e.position.x) <= 20) {
+       // Knock both back a bit
+       f.position.x= f.position.x-15; 
+       e.position.x= e.position.x+15;
+       f.HPbar = f.HPbar -10;
+       e.HPbar = e.HPbar -11;
+      }
+      if (e.HPbar <= 0) {
+        enemysoldiers.remove(j);
+      }
+      if (f.HPbar <= 0) {
+      friendlysoldier.remove(i);
+    }
+    }
+  }
 }
 //CHECK IF THE BUTTON IS PRESSED 
 void mousePressed(){
