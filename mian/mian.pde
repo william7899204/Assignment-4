@@ -16,8 +16,6 @@ void setup(){
   B = new Buttom();
   //MAKING OBJECT FOR MENU
   M = new Menu();
-  //MAKING OBJECT FOR SOLDIER 
-  s = new Soldier();
   size(400,400);
 }
 
@@ -38,8 +36,8 @@ void draw(){
   //SPAWN ENEMY SOLDIER
   for (int i = enemysoldiers.size() - 1; i >= 0; i--) {
     Soldier currentenemy= enemysoldiers.get(i);
-    currentenemy.display();
-    currentenemy.movement();
+    currentenemy.enemydisplay();
+    currentenemy.enemymovement();
   }
   //YELLOW CASTLE
   fill(255);
@@ -47,7 +45,7 @@ void draw(){
   ellipse(40,185-10,20,20);
   ellipse(40+20,185,5,5);
   rect(40+20,185-20,5,40);
-  fill(107,31,173);
+  fill(255,222,89);
   beginShape();
   vertex(40-7, 185);   
   vertex(40+7, 185);     
@@ -84,6 +82,12 @@ void draw(){
   if(GameEnd == true){
     M.display();
     score = 100;
+  }
+  
+  if (GameEnd == false && random(1,100)>=99) {
+    Soldier enemy = new Soldier();
+    enemy.position.x = 380; // Start at the purple castle on the right
+    enemysoldiers.add(enemy);
   }
 }
 
