@@ -66,7 +66,7 @@ void draw(){
     score = 100;
   }
 }
-
+//CHECK IF THE BUTTON IS PRESSED 
 void mousePressed(){
   GameEnd = false;
   if(mouseX>=20 && mouseX<=60 && mouseY>=350 && mouseY<= 390 && score >= 50){
