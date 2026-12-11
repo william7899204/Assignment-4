@@ -83,9 +83,10 @@ void draw(){
   rect(363,263,5,20);
   rect(376,276,5,20);
   rect(389,289,5,20);
-  //TOTAL SCORE
+  //TOTAL SCORE DISPLAY
   fill(0);
   text("SCORE:"+score, 10,30);
+  //RESET THE GAME WHEN GAME IS OVER
   if(GameEnd == true){
     M.display();
     score = 100;
@@ -96,19 +97,19 @@ void draw(){
       friendlysoldier.remove(i);
     }
   }
-  
+  //DISPLAY THE ENEMYSOLDIERS
   if(GameEnd == false && random(1,100)>=99.5) {
     Soldier enemy = new Soldier();
     enemy.position.x = 380; 
     enemysoldiers.add(enemy);
   }
-  
+  //
   for(int i = friendlysoldier.size()-1; i>=0; i--){
     Soldier f = friendlysoldier.get(i);
     for (int j = enemysoldiers.size() - 1; j >= 0; j--) {
       Soldier e = enemysoldiers.get(j);
     if (abs(f.position.x - e.position.x) <= 20) {
-       // Knock both back a bit
+       //SOLDIER KNOCK BACK AFTER HITTING EACH OTHER
        f.position.x= f.position.x-15; 
        e.position.x= e.position.x+15;
        f.HPbar = f.HPbar -10;
@@ -116,9 +117,10 @@ void draw(){
       }
       if (e.HPbar <= 0) {
         enemysoldiers.remove(j);
+        score = score + 60;
       }
       if (f.HPbar <= 0) {
-      friendlysoldier.remove(i);
+        friendlysoldier.remove(i);
     }
     }
   }
