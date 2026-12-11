@@ -2,7 +2,6 @@ class Soldier{
   float HPbar = 30;
   PVector position;
   PVector velocity;
-  // Constructor takes starting X position and horizontal speed (+1 or -1)
   Soldier() {
     position = new PVector(20, 320);
     velocity = new PVector(1, 0);

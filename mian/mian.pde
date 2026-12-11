@@ -97,10 +97,13 @@ void draw(){
       friendlysoldier.remove(i);
     }
   }
+  //if(friendly.position.x+20 >= enemy.position.x-20){
+    
+  //}
   
-  if (GameEnd == false && random(1,100)>=99.5) {
+  if(GameEnd == false && random(1,100)>=99.5) {
     Soldier enemy = new Soldier();
-    enemy.position.x = 380; // Start at the purple castle on the right
+    enemy.position.x = 380; 
     enemysoldiers.add(enemy);
   }
   
