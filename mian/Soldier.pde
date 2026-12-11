@@ -8,11 +8,6 @@ class Soldier{
   Soldier(){
     position = new PVector(x,y);
     velocity = new PVector(1, 0);
-    //if (U == true){
-    //  isEnemy = true;
-    //}else{
-    //  isEnemy = false;
-    //}
   }
   void display(){
     //SOLDIER SHAPE AND COLOR

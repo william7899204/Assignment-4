@@ -1,11 +1,23 @@
-ArrayList<Soldier> soldiers = new ArrayList<Soldier>();
+//DECLEAR THE BUTTON CLASS
 Buttom B;
+//DECLEAR THE MENU CLASS
 Menu M;
+//DECLEAR THE SOLDIER CLASS
+Soldier s;
+//CREAT THE ARRYLIST FOR BOTH SPAWN THE FRIENDLY SOLDIER AND THE ENEMY SOLDIER
+ArrayList<Soldier> friendlysoldier = new ArrayList<Soldier>();
+ArrayList<Soldier> enemysoldiers = new ArrayList<Soldier>();
+//SET UP THE PLAYER SCORE
 float score = 100;
+//SETTING VARABLE FOR THE GAME START AND END STATE
 boolean GameEnd = true;
 void setup(){
+  //MAKING OBJECT FOR BUTTON
   B = new Buttom();
+  //MAKING OBJECT FOR MENU
   M = new Menu();
+  //MAKING OBJECT FOR SOLDIER 
+  s = new Soldier();
   size(400,400);
 }
 
@@ -17,9 +29,17 @@ void draw(){
   rect(0,340,400,60);
   //BUTTOM DISPLAY
   B.display();
-  for (Soldier s : soldiers) {
-    s.display();
-    s.movement();
+  //SPAWN FRIENDLY SOLDIERS
+  for (int i = friendlysoldier.size() - 1; i >= 0; i--) {
+    Soldier currentSoldier  = friendlysoldier.get(i);
+    currentSoldier.display();
+    currentSoldier.movement();
+  }
+  //SPAWN ENEMY SOLDIER
+  for (int i = enemysoldiers.size() - 1; i >= 0; i--) {
+    Soldier currentenemy= enemysoldiers.get(i);
+    currentenemy.display();
+    currentenemy.movement();
   }
   //YELLOW CASTLE
   fill(255);
@@ -70,8 +90,8 @@ void draw(){
 void mousePressed(){
   GameEnd = false;
   if(mouseX>=20 && mouseX<=60 && mouseY>=350 && mouseY<= 390 && score >= 50){
-  Soldier s = new Soldier();
-  soldiers.add(s);
-  score = score - 50;
+    //CREAT NEW SOLDIER EVERY TIME THE BUTTON IS CLICKED
+    friendlysoldier.add(new Soldier()); 
+    score = score - 50;
   }
 }
