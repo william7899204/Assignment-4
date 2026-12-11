@@ -1,3 +1,5 @@
+
+int timer;
 //DECLEAR THE BUTTON CLASS
 Buttom B;
 //DECLEAR THE MENU CLASS
@@ -28,16 +30,22 @@ void draw(){
   //BUTTOM DISPLAY
   B.display();
   //SPAWN FRIENDLY SOLDIERS
-  for (int i = friendlysoldier.size() - 1; i >= 0; i--) {
+  for (int i =friendlysoldier.size()-1; i>=0; i--) {
     Soldier currentSoldier  = friendlysoldier.get(i);
     currentSoldier.display();
     currentSoldier.movement();
+     if (currentSoldier.position.x==380){
+    GameEnd = true;
+    }
   }
   //SPAWN ENEMY SOLDIER
-  for (int i = enemysoldiers.size() - 1; i >= 0; i--) {
+  for (int i=enemysoldiers.size()-1; i>=0; i--) {
     Soldier currentenemy= enemysoldiers.get(i);
     currentenemy.enemydisplay();
     currentenemy.enemymovement();
+    if (currentenemy.position.x==20){
+    GameEnd = true;
+    }
   }
   //YELLOW CASTLE
   fill(255);
@@ -82,20 +90,28 @@ void draw(){
   if(GameEnd == true){
     M.display();
     score = 100;
+    for(int i=0;i < enemysoldiers.size(); i++ ){
+      enemysoldiers.remove(i);
+    }
+    for(int i=0;i < friendlysoldier.size(); i++ ){
+      friendlysoldier.remove(i);
+    }
   }
   
-  if (GameEnd == false && random(1,100)>=99) {
+  if (GameEnd == false && random(1,100)>=99.5) {
     Soldier enemy = new Soldier();
     enemy.position.x = 380; // Start at the purple castle on the right
     enemysoldiers.add(enemy);
   }
+  
 }
 //CHECK IF THE BUTTON IS PRESSED 
 void mousePressed(){
-  GameEnd = false;
+   GameEnd=false;
   if(mouseX>=20 && mouseX<=60 && mouseY>=350 && mouseY<= 390 && score >= 50){
     //CREAT NEW SOLDIER EVERY TIME THE BUTTON IS CLICKED
-    friendlysoldier.add(new Soldier()); 
+    Soldier friendly = new Soldier();
+    friendlysoldier.add(friendly); 
     score = score - 50;
   }
 }
